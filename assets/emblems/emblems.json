@@ -1,0 +1,30 @@
+{
+  "western": {
+    "Овен": "western/aries.png",
+    "Телец": "western/taurus.png",
+    "Близнецы": "western/gemini.png",
+    "Рак": "western/cancer.png",
+    "Лев": "western/leo.png",
+    "Дева": "western/virgo.png",
+    "Весы": "western/libra.png",
+    "Скорпион": "western/scorpio.png",
+    "Стрелец": "western/sagittarius.png",
+    "Козерог": "western/capricorn.png",
+    "Водолей": "western/aquarius.png",
+    "Рыбы": "western/pisces.png"
+  },
+  "eastern": {
+    "Крыса": "eastern/rat.png",
+    "Бык": "eastern/ox.png",
+    "Тигр": "eastern/tiger.png",
+    "Кролик": "eastern/rabbit.png",
+    "Дракон": "eastern/dragon.png",
+    "Змея": "eastern/snake.png",
+    "Лошадь": "eastern/horse.png",
+    "Коза": "eastern/goat.png",
+    "Обезьяна": "eastern/monkey.png",
+    "Петух": "eastern/rooster.png",
+    "Собака": "eastern/dog.png",
+    "Свинья": "eastern/pig.png"
+  }
+}

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#17120d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dayprint">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Dayprint — персональная золотая карта по имени и дате рождения.">
+  <title>Dayprint</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="gold-ambient" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div id="print-reveal" class="print-reveal hidden" aria-hidden="true">
+    <div class="print-reveal-card">
+      <div id="print-reveal-seal" class="gold-seal reveal-seal"></div>
+      <div class="print-scan-line"></div>
+      <p>Создаём ваш Dayprint</p>
+    </div>
+  </div>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-orb" aria-hidden="true"></div>
+      <div id="hero-seal" class="gold-seal hero-seal" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-kicker">Персональный золотой отпечаток</p>
+        <h1>Dayprint</h1>
+        <p class="hero-subtitle">Введите имя и дату рождения — Dayprint соберёт персональную золотую карту, статистику жизни и красивый PNG для сохранения.</p>
+      </div>
+    </header>
+
+    <main class="card main-card">
+      <form id="birth-form" novalidate>
+        <label class="field-label" for="person-name-input">Имя на карточке</label>
+        <div class="name-field">
+          <span class="name-mark" aria-hidden="true">✧</span>
+          <input id="person-name-input" type="text" inputmode="text" autocomplete="name" maxlength="32" placeholder="Например, Артём">
+        </div>
+
+        <label class="field-label date-label" for="birth-picker-trigger">Дата рождения</label>
+
+        <button type="button" id="birth-picker-trigger" class="picker-trigger" aria-haspopup="dialog" aria-controls="picker-modal">
+          <span class="picker-mark" aria-hidden="true">✦</span>
+          <strong id="selected-date-text">Введите число, месяц, год рождения</strong>
+          <span class="picker-hint">Нажмите, чтобы выбрать</span>
+        </button>
+
+        <div class="actions single-action">
+          <button type="submit" class="primary-btn">Создать Dayprint</button>
+        </div>
+
+        <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="true">
+          <span>Звук</span>
+          <strong id="sound-toggle-state">Вкл</strong>
+        </button>
+
+        <p id="form-error" class="form-error" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <section id="empty-state" class="card empty-state">
+      <div class="empty-heading">
+        <span class="empty-mark" aria-hidden="true">✦</span>
+        <div>
+          <h2>Создай свой золотой отпечаток</h2>
+          <p>Имя и дата рождения превращаются в персональную золотую карту: возраст, прожитые дни, знаки и PNG для Фото.</p>
+        </div>
+      </div>
+      <div class="preview-grid" aria-hidden="true">
+        <div><span>Возраст</span><strong>—</strong></div>
+        <div><span>Зодиак</span><strong>—</strong></div>
+        <div><span>До ДР</span><strong>—</strong></div>
+      </div>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <article class="card stat-card accent hero-result-card">
+        <div id="result-seal" class="gold-seal result-seal" aria-hidden="true"></div>
+        <div id="result-identity" class="result-identity hidden">
+          <span>Персональный Dayprint</span>
+          <strong id="result-name">—</strong>
+        </div>
+        <div class="stat-topline">Твой Dayprint</div>
+        <div id="age-value" class="mega-value">—</div>
+        <div id="age-caption" class="sub-value">—</div>
+        <div class="birthline">
+          <span>Дата рождения</span>
+          <strong id="born-date-label">—</strong>
+        </div>
+      </article>
+
+      <article class="card signs-card">
+        <div class="signs-heading">
+          <div>
+            <p class="modal-kicker">Знаки</p>
+            <h2 id="signs-pair-value">— × —</h2>
+          </div>
+          <span class="signs-badge">Карта</span>
+        </div>
+        <div class="signs-grid clean-signs-grid">
+          <div class="sign-tile clean-sign-tile emblem-sign-tile">
+            <div class="sign-emblem-frame" aria-hidden="true">
+              <img id="zodiac-emblem-img" class="sign-emblem-img" alt="" decoding="async" loading="eager" hidden>
+            </div>
+            <div class="sign-tile-copy">
+              <span>Западный знак</span>
+              <strong id="zodiac-tile-value">—</strong>
+            </div>
+          </div>
+          <div class="sign-tile clean-sign-tile emblem-sign-tile">
+            <div class="sign-emblem-frame" aria-hidden="true">
+              <img id="chinese-emblem-img" class="sign-emblem-img" alt="" decoding="async" loading="eager" hidden>
+            </div>
+            <div class="sign-tile-copy">
+              <span>Восточный знак</span>
+              <strong id="chinese-tile-value">—</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="mini-grid">
+        <article class="card mini-stat">
+          <span>Прожито дней</span>
+          <strong id="days-lived-value">—</strong>
+        </article>
+        <article class="card mini-stat">
+          <span>Прожито месяцев</span>
+          <strong id="months-lived-value">—</strong>
+        </article>
+        <article class="card mini-stat">
+          <span>Прожито часов</span>
+          <strong id="hours-lived-value">—</strong>
+        </article>
+      </div>
+
+      <article class="card list-card">
+        <h2>Ключевые данные</h2>
+        <div class="data-list">
+          <div class="data-row"><span>День недели рождения</span><strong id="weekday-value">—</strong></div>
+          <div class="data-row"><span>Будний / выходной</span><strong id="weekend-value">—</strong></div>
+          <div class="data-row"><span>Знак зодиака</span><strong id="zodiac-value">—</strong></div>
+          <div class="data-row"><span>Восточный знак</span><strong id="chinese-value">—</strong></div>
+          <div class="data-row"><span>Время года</span><strong id="season-value">—</strong></div>
+        </div>
+      </article>
+
+      <article class="card list-card">
+        <h2>Календарный отпечаток</h2>
+        <div class="data-list">
+          <div class="data-row"><span>Прожито недель</span><strong id="weeks-lived-value">—</strong></div>
+          <div class="data-row"><span>Високосный год рождения</span><strong id="leap-year-value">—</strong></div>
+          <div class="data-row"><span>Порядковый день года</span><strong id="ordinal-day-value">—</strong></div>
+          <div class="data-row"><span>ISO-неделя рождения</span><strong id="iso-week-value">—</strong></div>
+        </div>
+      </article>
+
+      <article class="card list-card muted-card">
+        <h2>Ближайшее</h2>
+        <div class="data-list">
+          <div class="data-row"><span>До следующего дня рождения</span><strong id="days-until-value">—</strong></div>
+          <div class="data-row"><span>Следующий день рождения</span><strong id="next-birthday-value">—</strong></div>
+          <div class="data-row"><span>День недели следующего ДР</span><strong id="next-birthday-weekday-value">—</strong></div>
+          <div class="data-row"><span>До ближайшего круглого возраста</span><strong id="milestone-value">—</strong></div>
+        </div>
+      </article>
+
+      <article class="card share-panel">
+        <div class="share-heading">
+          <div>
+            <p class="modal-kicker">Готовый принт</p>
+            <h2>Dayprint готов</h2>
+          </div>
+          <span class="share-badge">PNG</span>
+        </div>
+
+        <div id="share-card" class="share-card" aria-label="Карточка результата Dayprint">
+          <div class="share-card-top">
+            <span>DAYPRINT</span>
+            <small id="share-card-date">—</small>
+          </div>
+          <div id="share-card-seal" class="gold-seal share-card-seal" aria-hidden="true"></div>
+          <div id="share-card-name" class="share-card-name hidden">—</div>
+          <div id="share-card-age" class="share-card-age">—</div>
+          <div id="share-card-born" class="share-card-born">—</div>
+          <div class="share-emblem-row" aria-hidden="true">
+            <img id="share-zodiac-emblem-img" class="share-emblem-img" alt="" decoding="async" loading="eager" hidden>
+            <img id="share-chinese-emblem-img" class="share-emblem-img" alt="" decoding="async" loading="eager" hidden>
+          </div>
+          <div class="share-signs clean-share-signs">
+            <strong id="share-card-sign-pair">— × —</strong>
+          </div>
+          <div class="share-card-grid">
+            <div><span>Дней</span><strong id="share-card-days">—</strong></div>
+            <div><span>Зодиак</span><strong id="share-card-zodiac">—</strong></div>
+            <div><span>До ДР</span><strong id="share-card-next">—</strong></div>
+            <div><span>Восточный</span><strong id="share-card-chinese">—</strong></div>
+          </div>
+          <p id="share-card-footer">Персональный отпечаток даты рождения</p>
+        </div>
+
+        <p class="save-hint">Сохраните карточку в Фото, отправьте её через системное меню или скопируйте короткий текстовый Dayprint.</p>
+        <div class="share-actions share-actions-stack">
+          <button type="button" id="save-photos-btn" class="primary-btn share-primary-action">Сохранить в Фото</button>
+          <button type="button" id="share-card-btn" class="ghost-btn">Поделиться</button>
+          <button type="button" id="copy-summary-btn" class="ghost-btn">Скопировать текст</button>
+          <button type="button" id="download-file-btn" class="ghost-btn quiet-btn share-download-action">Скачать файл</button>
+        </div>
+        <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+      </article>
+    </section>
+  </div>
+
+  <div id="picker-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Выбор даты</p>
+          <h2 id="picker-title">Число, месяц и год</h2>
+        </div>
+        <button type="button" class="ghost-btn" data-close-modal>Закрыть</button>
+      </div>
+
+      <div class="wheel-grid">
+        <div class="wheel-block">
+          <div class="wheel-title">Число</div>
+          <div id="day-wheel" class="wheel" aria-label="Число"></div>
+        </div>
+        <div class="wheel-block">
+          <div class="wheel-title">Месяц</div>
+          <div id="month-wheel" class="wheel" aria-label="Месяц"></div>
+        </div>
+        <div class="wheel-block">
+          <div class="wheel-title">Год</div>
+          <div id="year-wheel" class="wheel" aria-label="Год"></div>
+        </div>
+      </div>
+
+      <div class="quick-years" aria-label="Быстрый выбор года">
+        <span>Быстрый год</span>
+        <button type="button" data-quick-year="1970">1970</button>
+        <button type="button" data-quick-year="1980">1980</button>
+        <button type="button" data-quick-year="1990">1990</button>
+        <button type="button" data-quick-year="2000">2000</button>
+        <button type="button" data-quick-year="2010">2010</button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="picker-reset-btn" class="ghost-btn">Сброс</button>
+        <button type="button" id="picker-ok-btn" class="primary-btn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
